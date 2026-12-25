@@ -10,11 +10,20 @@ fun chercher(source: Array<Pokemon>, id: Int): Pokemon? {
 }
 
 fun ajouter(equipe: MutableList<Pokemon>, p: Pokemon): String {
-    TODO()
+    if(equipe.any {it.id == p.id})
+    {
+        return "Doublon"
+    }
+    if(equipe.size >= 3)
+    {
+        return "Equipe complete"
+    }
+    equipe.add(p.recruter())
+    return "Ajoute"
 }
 
 fun totalPV(equipe: List<Pokemon>): Int {
-    TODO()
+    return equipe.sumOf {it.stats.pv}
 }
 
 fun filtrer(source: Array<Pokemon>, type: Type): List<Pokemon> {
@@ -22,7 +31,7 @@ fun filtrer(source: Array<Pokemon>, type: Type): List<Pokemon> {
 }
 
 fun retirer(equipe: MutableList<Pokemon>, id: Int): Boolean {
-    TODO()
+    return equipe.removeIf {it.id == id}
 }
 
 fun bilan(equipe: List<Pokemon>): IntArray {
