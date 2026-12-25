@@ -10,12 +10,10 @@ fun chercher(source: Array<Pokemon>, id: Int): Pokemon? {
 }
 
 fun ajouter(equipe: MutableList<Pokemon>, p: Pokemon): String {
-    if(equipe.any {it.id == p.id})
-    {
+    if (equipe.any { it.id == p.id }) {
         return "Doublon"
     }
-    if(equipe.size >= 3)
-    {
+    if (equipe.size >= 3) {
         return "Equipe complete"
     }
     equipe.add(p.recruter())
@@ -23,7 +21,7 @@ fun ajouter(equipe: MutableList<Pokemon>, p: Pokemon): String {
 }
 
 fun totalPV(equipe: List<Pokemon>): Int {
-    return equipe.sumOf {it.stats.pv}
+    return equipe.sumOf { it.stats.pv }
 }
 
 fun filtrer(source: Array<Pokemon>, type: Type): List<Pokemon> {
@@ -31,11 +29,14 @@ fun filtrer(source: Array<Pokemon>, type: Type): List<Pokemon> {
 }
 
 fun retirer(equipe: MutableList<Pokemon>, id: Int): Boolean {
-    return equipe.removeIf {it.id == id}
+    return equipe.removeIf { it.id == id }
 }
 
 fun bilan(equipe: List<Pokemon>): IntArray {
-    TODO()
+    val total_atq = equipe.sumOf { it.stats.attaque }
+    val total_def = equipe.sumOf { it.stats.defense }
+    val types_distincts = equipe.map { it.type() }.toSet().size
+    return intArrayOf(total_atq, total_def, types_distincts)
 }
 
 fun renforcer(equipe: List<Pokemon>, id: Int): Boolean {
@@ -100,7 +101,8 @@ fun main() {
             }
 
             "7" -> {
-                TODO()
+                val bil = bilan(equipe)
+                println("Attaque Totale : ${bil[0]} <==> Defense Totale : ${bil[1]} <==> Types Distincts : ${bil[2]}  ")
             }
 
             "9" -> {
