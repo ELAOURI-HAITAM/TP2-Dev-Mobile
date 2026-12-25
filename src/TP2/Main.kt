@@ -1,7 +1,12 @@
 package TP2
 
 fun chercher(source: Array<Pokemon>, id: Int): Pokemon? {
-    TODO()
+    for (p in source) {
+        if (p.id == id) {
+            return p
+        }
+    }
+    return null
 }
 
 fun ajouter(equipe: MutableList<Pokemon>, p: Pokemon): String {
@@ -13,7 +18,7 @@ fun totalPV(equipe: List<Pokemon>): Int {
 }
 
 fun filtrer(source: Array<Pokemon>, type: Type): List<Pokemon> {
-    TODO()
+    return source.filter { it.type() == type }
 }
 
 fun retirer(equipe: MutableList<Pokemon>, id: Int): Boolean {
@@ -49,41 +54,55 @@ fun main() {
             "2", "3" -> {
                 print("ID : ")
                 val id = readLine()?.trim()?.toIntOrNull()
-                if (id == null) { println("Saisie invalide"); continue }
+                if (id == null) {
+                    println("Saisie invalide"); continue
+                }
                 val p = chercher(source, id)
                 if (p == null) println("Introuvable")
                 else if (choix == "2") afficher(p)
                 else println(ajouter(equipe, p))
             }
+
             "4" -> {
                 equipe.forEach { afficher(it) }
                 println("Total : ${totalPV(equipe)} PV")
             }
+
             "5" -> {
                 print("Type : ")
                 val saisie = readLine()?.trim().orEmpty()
                 val type = Type.values().firstOrNull { it.name.equals(saisie, true) }
-                if (type == null) { println("Type inconnu"); continue }
+                if (type == null) {
+                    println("Type inconnu"); continue
+                }
                 val resultat = filtrer(source, type)
                 if (resultat.isEmpty()) println("Aucun resultat")
                 else resultat.forEach { afficher(it) }
             }
+
             "6", "8" -> {
                 print("ID : ")
                 val id = readLine()?.trim()?.toIntOrNull()
-                if (id == null) { println("Saisie invalide"); continue }
+                if (id == null) {
+                    println("Saisie invalide"); continue
+                }
                 if (choix == "6") println(if (retirer(equipe, id)) "Retire" else "Absent")
                 else println(if (renforcer(equipe, id)) "+10 PV" else "Absent")
             }
+
             "7" -> {
                 TODO()
             }
+
             "9" -> {
                 print("ID : ")
                 val id = readLine()?.trim()?.toIntOrNull()
-                if (id == null) { println("Saisie invalide"); continue }
+                if (id == null) {
+                    println("Saisie invalide"); continue
+                }
                 println(faireEvoluer(equipe, id, source))
             }
+
             else -> println("Choix invalide")
         }
     }
